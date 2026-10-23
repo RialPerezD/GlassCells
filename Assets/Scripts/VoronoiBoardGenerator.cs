@@ -25,6 +25,10 @@ public class VoronoiBoardGenerator : MonoBehaviour {
         Dictionary<int, List<Vector2>> cellVerticesMap = new Dictionary<int, List<Vector2>>();
 
         foreach (var cellData in levelData.cells) {
+            // Limpiamos vértices duplicados del JSON por seguridad
+            List<Vector2> cleanVertices = GetUniqueVertices(cellData.vertices);
+            if (cleanVertices.Count < 3) continue; // Ignoramos geometrías inválidas
+
             GameObject cellObj = new GameObject("Cell_" + cellData.id);
             cellObj.transform.parent = this.transform;
 
@@ -36,11 +40,11 @@ public class VoronoiBoardGenerator : MonoBehaviour {
             cellComponent.cellId = cellData.id;
 
             Vector2 sum = Vector2.zero;
-            foreach (var v in cellData.vertices) sum += v;
-            Vector2 centroid = sum / cellData.vertices.Count;
+            foreach (var v in cleanVertices) sum += v;
+            Vector2 centroid = sum / cleanVertices.Count;
             cellObj.transform.position = new Vector3(centroid.x, centroid.y, 0) + centerOffset;
 
-            Mesh mesh = GeneratePolygonMesh(cellData.vertices, centroid);
+            Mesh mesh = GeneratePolygonMesh(cleanVertices, centroid);
             mf.mesh = mesh;
             mc.sharedMesh = mesh;
 
@@ -55,13 +59,30 @@ public class VoronoiBoardGenerator : MonoBehaviour {
             }
 
             spawnedCells.Add(cellData.id, cellComponent);
-            cellVerticesMap.Add(cellData.id, cellData.vertices);
+            cellVerticesMap.Add(cellData.id, cleanVertices);
             colorPropagationSystem.RegisterCell(cellComponent);
         }
 
         foreach (var cell in spawnedCells.Values) {
             cell.neighborIds = FindNeighbors(cell, spawnedCells, cellVerticesMap);
         }
+    }
+
+    private List<Vector2> GetUniqueVertices(List<Vector2> rawVertices) {
+        List<Vector2> unique = new List<Vector2>();
+        foreach (var v in rawVertices) {
+            bool isDuplicate = false;
+            foreach (var u in unique) {
+                if (Vector2.Distance(v, u) < 0.001f) {
+                    isDuplicate = true;
+                    break;
+                }
+            }
+            if (!isDuplicate) {
+                unique.Add(v);
+            }
+        }
+        return unique;
     }
 
     private Mesh GeneratePolygonMesh(List<Vector2> vertices2D, Vector2 centroid) {
@@ -101,7 +122,7 @@ public class VoronoiBoardGenerator : MonoBehaviour {
             foreach (var v1 in targetVerts) {
                 foreach (var v2 in otherVerts) {
                     // Comprobamos si las coordenadas de los vertices coinciden (con pequeña tolerancia)
-                    if (Vector2.Distance(v1, v2) < 0.05f) {
+                    if (Vector2.Distance(v1, v2) < 0.08f) {
                         sharedVerticesCount++;
                         break;
                     }

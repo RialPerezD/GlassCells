@@ -4,6 +4,7 @@ using System.IO;
 
 public class VoronoiImageParser : MonoBehaviour {
     public Texture2D sourceImage;
+    public int minimalRegionPixelSize = 220;
 
     void Start() { ParseAndSaveLevel(); }
 
@@ -60,7 +61,7 @@ public class VoronoiImageParser : MonoBehaviour {
                         }
                     }
 
-                    if (regionPixels.Count > 20) {
+                    if (regionPixels.Count > minimalRegionPixelSize) {
                         // Calcular el color promedio de toda la region para evitar variaciones por compresion o bordes
                         long totalR = 0, totalG = 0, totalB = 0;
                         foreach (var p in regionPixels) {

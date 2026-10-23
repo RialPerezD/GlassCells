@@ -5,22 +5,36 @@ public class GameManager : MonoBehaviour {
     public ColorPropagationSystem propagationSystem;
     private int remainingMoves = 5;
 
+    public int selectedColorId = -1;
+    public Color selectedVisualColor = Color.white;
+
     void Awake() {
-        if (Instance == null) Instance = this;
+        if (Instance == null) {
+            Instance = this;
+        } else {
+            Destroy(gameObject);
+        }
     }
 
     void Start() {
-        propagationSystem = FindFirstObjectByType<ColorPropagationSystem>();
+        if (propagationSystem == null) {
+            propagationSystem = Object.FindFirstObjectByType<ColorPropagationSystem>();
+        }
+    }
+
+    public void SelectColor(int colorId, Color visualColor) {
+        selectedColorId = colorId;
+        selectedVisualColor = visualColor;
     }
 
     public void OnCellClicked(VoronoiCell clickedCell) {
         if (remainingMoves <= 0) return;
+        if (selectedColorId == -1) {
+            Debug.LogWarning("¡Selecciona un color primero!");
+            return;
+        }
 
-        // Definimos un color de prueba por ID (ej. ID 2 = Amarillo/Magenta objetivo)
-        int targetColorId = 2;
-        Color targetVisualColor = Color.magenta;
-
-        propagationSystem.PropagateColor(clickedCell, targetColorId, targetVisualColor);
+        propagationSystem.PropagateColor(clickedCell, selectedColorId, selectedVisualColor);
 
         remainingMoves--;
         CheckWinCondition();
@@ -42,7 +56,7 @@ public class GameManager : MonoBehaviour {
         }
 
         if (allSameColor) {
-            Debug.Log("¡Nivel Completado con Éxito!");
+            Debug.Log("¡Nivel Completado con Exito!");
         } else if (remainingMoves <= 0) {
             Debug.Log("¡Derrota! Te has quedado sin movimientos.");
         }

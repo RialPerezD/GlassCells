@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class ColorPropagationSystem : MonoBehaviour {
-    public Dictionary<int, VoronoiCell> cellLookup = new Dictionary<int, VoronoiCell>();
+    [SerializeField] public Dictionary<int, VoronoiCell> cellLookup = new Dictionary<int, VoronoiCell>();
 
     public void RegisterCell(VoronoiCell cell) {
         if (!cellLookup.ContainsKey(cell.cellId)) {

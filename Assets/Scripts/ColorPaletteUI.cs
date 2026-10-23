@@ -1,0 +1,66 @@
+using UnityEngine;
+using UnityEngine.UI;
+using System.Collections.Generic;
+
+public class ColorPaletteUI : MonoBehaviour {
+    public RectTransform paletteContainer;
+
+    void Start() {
+        if (paletteContainer == null) {
+            paletteContainer = GetComponent<RectTransform>();
+        }
+
+        HorizontalLayoutGroup layout = paletteContainer.GetComponent<HorizontalLayoutGroup>();
+        if (layout == null) {
+            layout = paletteContainer.gameObject.AddComponent<HorizontalLayoutGroup>();
+        }
+        layout.spacing = 40f;
+        layout.childAlignment = TextAnchor.MiddleCenter;
+        layout.childControlWidth = false;
+        layout.childControlHeight = false;
+        layout.childForceExpandWidth = false;
+        layout.childForceExpandHeight = false;
+
+        CreatePaletteButtons();
+    }
+
+    void CreatePaletteButtons() {
+        ColorPropagationSystem propagationSystem = Object.FindFirstObjectByType<ColorPropagationSystem>();
+        if (propagationSystem == null || propagationSystem.cellLookup == null) return;
+
+        Dictionary<int, Color> uniqueColors = new Dictionary<int, Color>();
+
+        foreach (var kvp in propagationSystem.cellLookup) {
+            VoronoiCell cell = kvp.Value;
+            int id = cell.colorId;
+            if (!uniqueColors.ContainsKey(id)) {
+                Renderer rend = cell.GetComponent<Renderer>();
+                Color cellColor = rend != null ? rend.sharedMaterial.color : Color.white;
+                uniqueColors[id] = cellColor;
+            }
+        }
+
+        Sprite whiteSprite = Resources.Load<Sprite>("WhiteSquare");
+
+        foreach (var pair in uniqueColors) {
+            int id = pair.Key;
+            Color col = pair.Value;
+
+            GameObject btnObj = new GameObject("ColorBtn_" + id, typeof(RectTransform), typeof(Image), typeof(Button));
+            btnObj.transform.SetParent(paletteContainer, false);
+
+            RectTransform rt = btnObj.GetComponent<RectTransform>();
+            rt.sizeDelta = new Vector2(350, 350);
+
+            Image img = btnObj.GetComponent<Image>();
+            if (whiteSprite != null) {
+                img.sprite = whiteSprite;
+            }
+            img.color = col;
+
+            btnObj.GetComponent<Button>().onClick.AddListener(() => {
+                GameManager.Instance.SelectColor(id, col);
+            });
+        }
+    }
+}
