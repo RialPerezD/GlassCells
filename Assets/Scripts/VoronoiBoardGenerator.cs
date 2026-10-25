@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class VoronoiBoardGenerator : MonoBehaviour {
     public int currentLevelId = 1;
+    public Material stainedGlassMaterial;
     private ColorPropagationSystem colorPropagationSystem;
 
     void Start() {
@@ -25,9 +26,9 @@ public class VoronoiBoardGenerator : MonoBehaviour {
         Dictionary<int, List<Vector2>> cellVerticesMap = new Dictionary<int, List<Vector2>>();
 
         foreach (var cellData in levelData.cells) {
-            // Limpiamos vértices duplicados del JSON por seguridad
+            // Clean duplicate vertices from JSON for safety
             List<Vector2> cleanVertices = GetUniqueVertices(cellData.vertices);
-            if (cleanVertices.Count < 3) continue; // Ignoramos geometrías inválidas
+            if (cleanVertices.Count < 3) continue; // Ignore invalid geometries
 
             GameObject cellObj = new GameObject("Cell_" + cellData.id);
             cellObj.transform.parent = this.transform;
@@ -50,12 +51,15 @@ public class VoronoiBoardGenerator : MonoBehaviour {
 
             cellObj.transform.localScale = Vector3.one * 0.98f;
 
+            Renderer cellRenderer = cellObj.GetComponent<Renderer>();
+
             if (ColorUtility.TryParseHtmlString("#" + cellData.initialColorHex, out Color parsedColor)) {
                 int assignedColorId = (parsedColor.g > parsedColor.r) ? 1 : 2;
 
                 cellComponent.SetColorData(assignedColorId, parsedColor);
-                mr.material = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
-                mr.material.color = parsedColor;
+
+                cellRenderer.material = new Material(stainedGlassMaterial);
+                cellRenderer.material.SetColor("_BaseColor", parsedColor);
             }
 
             spawnedCells.Add(cellData.id, cellComponent);
@@ -87,23 +91,52 @@ public class VoronoiBoardGenerator : MonoBehaviour {
 
     private Mesh GeneratePolygonMesh(List<Vector2> vertices2D, Vector2 centroid) {
         Mesh mesh = new Mesh();
-        Vector3[] vertices = new Vector3[vertices2D.Count];
 
+        // Note: Add +1 to include the central vertex that will act as the "white core"
+        int totalVertices = vertices2D.Count + 1;
+        Vector3[] vertices = new Vector3[totalVertices];
+        Vector2[] uvs = new Vector2[totalVertices];
+        Color[] colors = new Color[totalVertices]; // Array for vertex colors
+
+        // 1. The first vertex (index 0) will be the CENTER (White Color / Fill)
+        vertices[0] = Vector3.zero; // In cell local space, the center is 0,0
+        uvs[0] = new Vector2(0.5f, 0.5f);
+        colors[0] = Color.white; // White in the center (Fill)
+
+        // 2. Add the BORDER vertices (Black Color / Outline)
         for (int i = 0; i < vertices2D.Count; i++) {
             Vector2 localVertex = vertices2D[i] - centroid;
             Vector2 dir = localVertex.normalized;
+
+            // Push slightly outward as before
             Vector2 adjustedVertex = localVertex + (dir * 0.005f);
-            vertices[i] = new Vector3(adjustedVertex.x, adjustedVertex.y, 0);
+
+            int index = i + 1; // Offset by 1 because index 0 is the center
+            vertices[index] = new Vector3(adjustedVertex.x, adjustedVertex.y, 0);
+
+            // Optional: keep UVs just in case they are used for something else
+            uvs[index] = Vector2.zero;
+
+            // BLACK on the outer border
+            colors[index] = Color.black;
         }
 
+        // 3. Generate triangles connecting the center (0) to the borders in a fan shape
         List<int> triangles = new List<int>();
-        for (int i = 1; i < vertices2D.Count - 1; i++) {
-            triangles.Add(0);
-            triangles.Add(i);
-            triangles.Add(i + 1);
+        int count = vertices2D.Count;
+        for (int i = 0; i < count; i++) {
+            int current = i + 1;
+            int next = (i + 1) % count + 1; // Connects the last vertex with the first to close the loop
+
+            triangles.Add(0);       // Center
+            triangles.Add(current);
+            triangles.Add(next);
         }
 
+        // Assign everything to the Mesh
         mesh.vertices = vertices;
+        mesh.uv = uvs;
+        mesh.colors = colors; // Inject colors into the mesh here!
         mesh.triangles = triangles.ToArray();
         mesh.RecalculateNormals();
         return mesh;
@@ -121,7 +154,7 @@ public class VoronoiBoardGenerator : MonoBehaviour {
 
             foreach (var v1 in targetVerts) {
                 foreach (var v2 in otherVerts) {
-                    // Comprobamos si las coordenadas de los vertices coinciden (con pequeña tolerancia)
+                    // Check if vertex coordinates match (with a small tolerance)
                     if (Vector2.Distance(v1, v2) < 0.08f) {
                         sharedVerticesCount++;
                         break;
@@ -129,7 +162,7 @@ public class VoronoiBoardGenerator : MonoBehaviour {
                 }
             }
 
-            // Si comparten 2 o más vertices, comparten una arista y son vecinos directos
+            // If they share 2 or more vertices, they share an edge and are direct neighbors
             if (sharedVerticesCount >= 2) {
                 neighbors.Add(pair.Key);
             }

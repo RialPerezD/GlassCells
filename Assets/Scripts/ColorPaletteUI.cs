@@ -35,7 +35,13 @@ public class ColorPaletteUI : MonoBehaviour {
             int id = cell.colorId;
             if (!uniqueColors.ContainsKey(id)) {
                 Renderer rend = cell.GetComponent<Renderer>();
-                Color cellColor = rend != null ? rend.sharedMaterial.color : Color.white;
+                Color cellColor = Color.white;
+                if (rend != null && rend.sharedMaterial != null) {
+                    if (rend.sharedMaterial.HasProperty("_BaseColor")) {
+                        cellColor = rend.sharedMaterial.GetColor("_BaseColor");
+                    }
+                }
+
                 uniqueColors[id] = cellColor;
             }
         }

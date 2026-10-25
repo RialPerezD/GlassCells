@@ -179,6 +179,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VoronoiBoardGenerator
   currentLevelId: 1
+  stainedGlassMaterial: {fileID: 2100000, guid: 3dfb1b17b50477c498f6190d76ad69c2, type: 2}
+  a: 0.12
+  b: 0.65
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
