@@ -98,9 +98,23 @@ public class VoronoiBoardGenerator : MonoBehaviour {
         Vector2[] uvs = new Vector2[totalVertices];
         Color[] colors = new Color[totalVertices]; // Array for vertex colors
 
+        float minX = float.MaxValue, maxX = float.MinValue;
+        float minY = float.MaxValue, maxY = float.MinValue;
+        foreach (var v in vertices2D) {
+            if (v.x < minX) minX = v.x;
+            if (v.x > maxX) maxX = v.x;
+            if (v.y < minY) minY = v.y;
+            if (v.y > maxY) maxY = v.y;
+        }
+
+        float width = maxX - minX;
+        float height = maxY - minY;
+        if (width == 0f) width = 1f;
+        if (height == 0f) height = 1f;
+
         // 1. The first vertex (index 0) will be the CENTER (White Color / Fill)
         vertices[0] = Vector3.zero; // In cell local space, the center is 0,0
-        uvs[0] = new Vector2(0.5f, 0.5f);
+        uvs[0] = new Vector2((centroid.x - minX) / width, (centroid.y - minY) / height);
         colors[0] = Color.white; // White in the center (Fill)
 
         // 2. Add the BORDER vertices (Black Color / Outline)
@@ -115,7 +129,7 @@ public class VoronoiBoardGenerator : MonoBehaviour {
             vertices[index] = new Vector3(adjustedVertex.x, adjustedVertex.y, 0);
 
             // Optional: keep UVs just in case they are used for something else
-            uvs[index] = Vector2.zero;
+            uvs[index] = new Vector2((vertices2D[i].x - minX) / width, (vertices2D[i].y - minY) / height);
 
             // BLACK on the outer border
             colors[index] = Color.black;
@@ -139,6 +153,7 @@ public class VoronoiBoardGenerator : MonoBehaviour {
         mesh.colors = colors; // Inject colors into the mesh here!
         mesh.triangles = triangles.ToArray();
         mesh.RecalculateNormals();
+        mesh.RecalculateTangents();
         return mesh;
     }
 
