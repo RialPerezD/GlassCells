@@ -42,7 +42,7 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     m_Colors:
-    - _BaseColor: {r: 0.1792453, g: 0.013069332, b: 0, a: 1}
+    - _BaseColor: {r: 0.1981132, g: 0.104263, b: 0.06074226, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &3013898162471351961
