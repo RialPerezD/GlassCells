@@ -4,6 +4,7 @@ using UnityEngine;
 public class VoronoiBoardGenerator : MonoBehaviour {
     public int currentLevelId = 1;
     public Material stainedGlassMaterial;
+    public Material metalicMaterial;
     private ColorPropagationSystem colorPropagationSystem;
 
     void Start() {
@@ -22,13 +23,14 @@ public class VoronoiBoardGenerator : MonoBehaviour {
         LevelData levelData = JsonUtility.FromJson<LevelData>(jsonAsset.text);
         Vector3 centerOffset = new Vector3(-5.12f, -5.12f, 0f);
 
+        CreateMetalBorderMesh(levelData.borderPixels, centerOffset);
+
         Dictionary<int, VoronoiCell> spawnedCells = new Dictionary<int, VoronoiCell>();
         Dictionary<int, List<Vector2>> cellVerticesMap = new Dictionary<int, List<Vector2>>();
 
         foreach (var cellData in levelData.cells) {
-            // Clean duplicate vertices from JSON for safety
             List<Vector2> cleanVertices = GetUniqueVertices(cellData.vertices);
-            if (cleanVertices.Count < 3) continue; // Ignore invalid geometries
+            if (cleanVertices.Count < 3) continue;
 
             GameObject cellObj = new GameObject("Cell_" + cellData.id);
             cellObj.transform.parent = this.transform;
@@ -72,6 +74,62 @@ public class VoronoiBoardGenerator : MonoBehaviour {
         }
     }
 
+    private void CreateMetalBorderMesh(List<Vector2> borderPixels, Vector3 centerOffset) {
+        if (borderPixels == null || borderPixels.Count == 0) return;
+
+        GameObject metalObj = new GameObject("StainedGlass_MetalBorder");
+        metalObj.transform.parent = this.transform;
+        metalObj.transform.position = centerOffset;
+        metalObj.transform.position = new Vector3(metalObj.transform.position.x, metalObj.transform.position.y, -1.0f);
+
+        MeshFilter mf = metalObj.AddComponent<MeshFilter>();
+        MeshRenderer mr = metalObj.AddComponent<MeshRenderer>();
+
+        Mesh mesh = new Mesh();
+        mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
+        int quadCount = borderPixels.Count;
+        Vector3[] vertices = new Vector3[quadCount * 4];
+        int[] triangles = new int[quadCount * 6];
+        Color[] colors = new Color[quadCount * 4];
+
+        float halfSize = 0.02f;
+
+        for (int i = 0; i < quadCount; i++) {
+            Vector2 p = borderPixels[i];
+            int vIndex = i * 4;
+            int tIndex = i * 6;
+
+            vertices[vIndex + 0] = new Vector3(p.x - halfSize, p.y - halfSize, 0);
+            vertices[vIndex + 1] = new Vector3(p.x + halfSize, p.y - halfSize, 0);
+            vertices[vIndex + 2] = new Vector3(p.x + halfSize, p.y + halfSize, 0);
+            vertices[vIndex + 3] = new Vector3(p.x - halfSize, p.y + halfSize, 0);
+
+            colors[vIndex + 0] = Color.black;
+            colors[vIndex + 1] = Color.black;
+            colors[vIndex + 2] = Color.black;
+            colors[vIndex + 3] = Color.black;
+
+            triangles[tIndex + 0] = vIndex + 0;
+            triangles[tIndex + 1] = vIndex + 2;
+            triangles[tIndex + 2] = vIndex + 1;
+
+            triangles[tIndex + 3] = vIndex + 0;
+            triangles[tIndex + 4] = vIndex + 3;
+            triangles[tIndex + 5] = vIndex + 2;
+        }
+
+        mesh.vertices = vertices;
+        mesh.triangles = triangles;
+        mesh.colors = colors;
+        mesh.RecalculateNormals();
+        mesh.RecalculateTangents();
+
+        mf.mesh = mesh;
+
+        Material metalMaterial = new Material(metalicMaterial);
+        mr.material = metalMaterial;
+    }
+
     private List<Vector2> GetUniqueVertices(List<Vector2> rawVertices) {
         List<Vector2> unique = new List<Vector2>();
         foreach (var v in rawVertices) {
@@ -92,11 +150,10 @@ public class VoronoiBoardGenerator : MonoBehaviour {
     private Mesh GeneratePolygonMesh(List<Vector2> vertices2D, Vector2 centroid) {
         Mesh mesh = new Mesh();
 
-        // Note: Add +1 to include the central vertex that will act as the "white core"
         int totalVertices = vertices2D.Count + 1;
         Vector3[] vertices = new Vector3[totalVertices];
         Vector2[] uvs = new Vector2[totalVertices];
-        Color[] colors = new Color[totalVertices]; // Array for vertex colors
+        Color[] colors = new Color[totalVertices];
 
         float minX = float.MaxValue, maxX = float.MinValue;
         float minY = float.MaxValue, maxY = float.MinValue;
@@ -112,45 +169,38 @@ public class VoronoiBoardGenerator : MonoBehaviour {
         if (width == 0f) width = 1f;
         if (height == 0f) height = 1f;
 
-        // 1. The first vertex (index 0) will be the CENTER (White Color / Fill)
-        vertices[0] = Vector3.zero; // In cell local space, the center is 0,0
+        vertices[0] = Vector3.zero;
         uvs[0] = new Vector2((centroid.x - minX) / width, (centroid.y - minY) / height);
-        colors[0] = Color.white; // White in the center (Fill)
+        colors[0] = Color.white;
 
-        // 2. Add the BORDER vertices (Black Color / Outline)
         for (int i = 0; i < vertices2D.Count; i++) {
             Vector2 localVertex = vertices2D[i] - centroid;
             Vector2 dir = localVertex.normalized;
 
-            // Push slightly outward as before
             Vector2 adjustedVertex = localVertex + (dir * 0.005f);
 
-            int index = i + 1; // Offset by 1 because index 0 is the center
+            int index = i + 1;
             vertices[index] = new Vector3(adjustedVertex.x, adjustedVertex.y, 0);
 
-            // Optional: keep UVs just in case they are used for something else
             uvs[index] = new Vector2((vertices2D[i].x - minX) / width, (vertices2D[i].y - minY) / height);
 
-            // BLACK on the outer border
             colors[index] = Color.black;
         }
 
-        // 3. Generate triangles connecting the center (0) to the borders in a fan shape
         List<int> triangles = new List<int>();
         int count = vertices2D.Count;
         for (int i = 0; i < count; i++) {
             int current = i + 1;
-            int next = (i + 1) % count + 1; // Connects the last vertex with the first to close the loop
+            int next = (i + 1) % count + 1;
 
-            triangles.Add(0);       // Center
+            triangles.Add(0);
             triangles.Add(current);
             triangles.Add(next);
         }
 
-        // Assign everything to the Mesh
         mesh.vertices = vertices;
         mesh.uv = uvs;
-        mesh.colors = colors; // Inject colors into the mesh here!
+        mesh.colors = colors;
         mesh.triangles = triangles.ToArray();
         mesh.RecalculateNormals();
         mesh.RecalculateTangents();
@@ -169,7 +219,6 @@ public class VoronoiBoardGenerator : MonoBehaviour {
 
             foreach (var v1 in targetVerts) {
                 foreach (var v2 in otherVerts) {
-                    // Check if vertex coordinates match (with a small tolerance)
                     if (Vector2.Distance(v1, v2) < 0.08f) {
                         sharedVerticesCount++;
                         break;
@@ -177,7 +226,6 @@ public class VoronoiBoardGenerator : MonoBehaviour {
                 }
             }
 
-            // If they share 2 or more vertices, they share an edge and are direct neighbors
             if (sharedVerticesCount >= 2) {
                 neighbors.Add(pair.Key);
             }

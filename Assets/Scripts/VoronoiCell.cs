@@ -17,7 +17,7 @@ public class VoronoiCell : MonoBehaviour {
         colorId = newColorId;
         currentColor = visualColor;
         if (meshRenderer != null) {
-            meshRenderer.material.color = visualColor;
+            meshRenderer.material.SetColor("_BaseColor", visualColor);
         }
     }
 }

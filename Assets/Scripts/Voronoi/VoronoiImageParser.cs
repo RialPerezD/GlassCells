@@ -8,7 +8,6 @@ public class VoronoiImageParser : MonoBehaviour {
 
     void Start() { ParseAndSaveLevel(); }
 
-
     [ContextMenu("Parse Image to JSON")]
     public void ParseAndSaveLevel() {
         Debug.Log("Empezamos parseo");
@@ -20,6 +19,7 @@ public class VoronoiImageParser : MonoBehaviour {
 
         bool[,] visited = new bool[width, height];
         List<CellDataExport> cells = new List<CellDataExport>();
+        List<Vector2> borderPixels = new List<Vector2>();
         int cellIdCounter = 0;
 
         Debug.Log("Bucle gordo");
@@ -27,6 +27,10 @@ public class VoronoiImageParser : MonoBehaviour {
             for (int x = 0; x < width; x++) {
                 int index = y * width + x;
                 Color32 c = pixels[index];
+
+                if (IsBorderOrDot(c)) {
+                    borderPixels.Add(new Vector2((float)x / 100f, (float)y / 100f));
+                }
 
                 if (!visited[x, y] && !IsBorderOrDot(c)) {
                     List<Vector2Int> regionPixels = new List<Vector2Int>();
@@ -62,7 +66,6 @@ public class VoronoiImageParser : MonoBehaviour {
                     }
 
                     if (regionPixels.Count > minimalRegionPixelSize) {
-                        // Calcular el color promedio de toda la region para evitar variaciones por compresion o bordes
                         long totalR = 0, totalG = 0, totalB = 0;
                         foreach (var p in regionPixels) {
                             Color32 pxColor = pixels[p.y * width + p.x];
@@ -77,7 +80,6 @@ public class VoronoiImageParser : MonoBehaviour {
                             255
                         );
 
-                        // Forzar a color exacto de paleta mediante umbral
                         Color32 cleanColor = SnapToMasterPalette(averageColor);
 
                         CellDataExport cellData = new CellDataExport();
@@ -96,6 +98,7 @@ public class VoronoiImageParser : MonoBehaviour {
         level.maxMoves = 5;
         level.allowedPaletteColors = new List<string> { "#66A398", "#D9CC68" };
         level.cells = cells;
+        level.borderPixels = borderPixels;
 
         Debug.Log("Creo la salida");
         string json = JsonUtility.ToJson(level, true);
@@ -148,15 +151,12 @@ public class VoronoiImageParser : MonoBehaviour {
     }
 
     private Color32 SnapToMasterPalette(Color32 c) {
-        // Definicion de los colores maestros
         Color32 masterGreen = new Color32(102, 163, 152, 255);
         Color32 masterYellow = new Color32(217, 204, 104, 255);
 
-        // Se calcula la distancia euclidea al cuadrado para cada uno
         float distGreen = Mathf.Pow(c.r - masterGreen.r, 2) + Mathf.Pow(c.g - masterGreen.g, 2) + Mathf.Pow(c.b - masterGreen.b, 2);
         float distYellow = Mathf.Pow(c.r - masterYellow.r, 2) + Mathf.Pow(c.g - masterYellow.g, 2) + Mathf.Pow(c.b - masterYellow.b, 2);
 
-        // El umbral maximo de tolerancia (se puede subir o bajar si hace falta, ej: 10000 o 20000)
         float threshold = 30000f;
 
         if (distGreen < distYellow && distGreen < threshold) {
@@ -165,7 +165,6 @@ public class VoronoiImageParser : MonoBehaviour {
             return masterYellow;
         }
 
-        // Si por lo que sea cae fuera de rango, se devuelve el promedio original
         return c;
     }
 }
@@ -184,4 +183,5 @@ public class LevelDataExport {
     public int maxMoves;
     public List<string> allowedPaletteColors;
     public List<CellDataExport> cells;
+    public List<Vector2> borderPixels;
 }

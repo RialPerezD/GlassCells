@@ -16,4 +16,5 @@ public class LevelData {
     public int maxMoves;
     public List<string> allowedPaletteColors;
     public List<CellData> cells;
+    public List<Vector2> borderPixels;
 }
