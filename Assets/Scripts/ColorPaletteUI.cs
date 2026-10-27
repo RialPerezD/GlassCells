@@ -4,6 +4,7 @@ using System.Collections.Generic;
 
 public class ColorPaletteUI : MonoBehaviour {
     public RectTransform paletteContainer;
+    public Material glassMaterial;
 
     void Start() {
         if (paletteContainer == null) {
@@ -62,7 +63,15 @@ public class ColorPaletteUI : MonoBehaviour {
             if (whiteSprite != null) {
                 img.sprite = whiteSprite;
             }
-            img.color = col;
+
+            if (glassMaterial != null) {
+                img.material = new Material(glassMaterial);
+                if (img.material.HasProperty("_BaseColor")) {
+                    img.material.SetColor("_BaseColor", col);
+                }
+            } else {
+                img.color = col;
+            }
 
             btnObj.GetComponent<Button>().onClick.AddListener(() => {
                 GameManager.Instance.SelectColor(id, col);
