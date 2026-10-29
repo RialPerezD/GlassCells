@@ -4,6 +4,10 @@ using UnityEngine;
 public class ColorPropagationSystem : MonoBehaviour {
     [SerializeField] public Dictionary<int, VoronoiCell> cellLookup = new Dictionary<int, VoronoiCell>();
 
+    public void Reset() {
+        cellLookup.Clear();
+    }
+
     public void RegisterCell(VoronoiCell cell) {
         if (!cellLookup.ContainsKey(cell.cellId)) {
             cellLookup.Add(cell.cellId, cell);

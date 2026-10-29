@@ -102,8 +102,8 @@ public class VoronoiImageParser : MonoBehaviour {
 
         Debug.Log("Creo la salida");
         string json = JsonUtility.ToJson(level, true);
-        File.WriteAllText(Application.dataPath + "/Resources/Level_01.json", json);
-        Debug.Log("Nivel parseado y limpiado correctamente en Resources/Level_01.json");
+        File.WriteAllText(Application.dataPath + "/Resources/Level_NN.json", json);
+        Debug.Log("Nivel parseado y limpiado correctamente en Resources/Level_NN.json");
     }
 
     private bool IsBorderOrDot(Color32 c) {

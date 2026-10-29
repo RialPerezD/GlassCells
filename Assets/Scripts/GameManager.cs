@@ -3,10 +3,15 @@ using UnityEngine;
 public class GameManager : MonoBehaviour {
     public static GameManager Instance;
     public ColorPropagationSystem propagationSystem;
-    private int remainingMoves = 5;
+    public int maxMoves = -1;
+    public int remainingMoves = -1;
 
     public int selectedColorId = -1;
     public Color selectedVisualColor = Color.white;
+
+    public IngameMenu ingameMenu;
+
+    public bool isInMenu = false;
 
     void Awake() {
         if (Instance == null) {
@@ -28,7 +33,12 @@ public class GameManager : MonoBehaviour {
     }
 
     public void OnCellClicked(VoronoiCell clickedCell) {
-        if (remainingMoves <= 0) return;
+        if (remainingMoves <= 0
+            ||
+            isInMenu
+            ||
+            clickedCell.colorId == selectedColorId) return;
+
         if (selectedColorId == -1) {
             Debug.LogWarning("¡Selecciona un color primero!");
             return;
@@ -37,6 +47,8 @@ public class GameManager : MonoBehaviour {
         propagationSystem.PropagateColor(clickedCell, selectedColorId, selectedVisualColor);
 
         remainingMoves--;
+        ingameMenu.ChangeTopText();
+
         CheckWinCondition();
     }
 
@@ -56,9 +68,15 @@ public class GameManager : MonoBehaviour {
         }
 
         if (allSameColor) {
-            Debug.Log("¡Nivel Completado con Exito!");
+            isInMenu = true;
+            remainingMoves = maxMoves;
+            ingameMenu.Win();
+            //Debug.Log("¡Nivel Completado con Exito!");
         } else if (remainingMoves <= 0) {
-            Debug.Log("¡Derrota! Te has quedado sin movimientos.");
+            isInMenu = true;
+            remainingMoves = maxMoves;
+            ingameMenu.Lose();
+            //Debug.Log("¡Derrota! Te has quedado sin movimientos.");
         }
     }
 }
