@@ -15,7 +15,7 @@ public class ColorPaletteUI : MonoBehaviour {
         if (layout == null) {
             layout = paletteContainer.gameObject.AddComponent<HorizontalLayoutGroup>();
         }
-        layout.spacing = 40f;
+
         layout.childAlignment = TextAnchor.MiddleCenter;
         layout.childControlWidth = false;
         layout.childControlHeight = false;
@@ -47,6 +47,24 @@ public class ColorPaletteUI : MonoBehaviour {
             }
         }
 
+        int totalButtons = uniqueColors.Count;
+        if (totalButtons == 0) return;
+
+        float containerWidth = paletteContainer.rect.width;
+        float maxButtonSize = 350f;
+        float minSpacing = 40f;
+
+        float availableWidthForButtons = containerWidth - (minSpacing * (totalButtons - 1));
+        float calculatedSize = availableWidthForButtons / totalButtons;
+
+        float buttonSize = Mathf.Min(maxButtonSize, calculatedSize);
+        float dynamicSpacing = totalButtons > 1 ? Mathf.Max(10f, (containerWidth - (buttonSize * totalButtons)) / (totalButtons - 1)) : 0f;
+
+        HorizontalLayoutGroup layout = paletteContainer.GetComponent<HorizontalLayoutGroup>();
+        if (layout != null) {
+            layout.spacing = dynamicSpacing;
+        }
+
         Sprite whiteSprite = Resources.Load<Sprite>("WhiteSquare");
 
         foreach (var pair in uniqueColors) {
@@ -57,7 +75,7 @@ public class ColorPaletteUI : MonoBehaviour {
             btnObj.transform.SetParent(paletteContainer, false);
 
             RectTransform rt = btnObj.GetComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(350, 350);
+            rt.sizeDelta = new Vector2(buttonSize, buttonSize);
 
             Image img = btnObj.GetComponent<Image>();
             if (whiteSprite != null) {

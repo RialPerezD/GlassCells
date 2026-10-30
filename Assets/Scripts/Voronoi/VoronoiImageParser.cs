@@ -96,7 +96,7 @@ public class VoronoiImageParser : MonoBehaviour {
         LevelDataExport level = new LevelDataExport();
         level.levelId = 1;
         level.maxMoves = 5;
-        level.allowedPaletteColors = new List<string> { "#66A398", "#D9CC68" };
+        level.allowedPaletteColors = new List<string> { "#66A398", "#D9CC68", "66BEF7", "CE66F7", "F72F2F", "FF008E" };
         level.cells = cells;
         level.borderPixels = borderPixels;
 
@@ -151,18 +151,48 @@ public class VoronoiImageParser : MonoBehaviour {
     }
 
     private Color32 SnapToMasterPalette(Color32 c) {
-        Color32 masterGreen = new Color32(102, 163, 152, 255);
-        Color32 masterYellow = new Color32(217, 204, 104, 255);
+        Color32 masterGreen = new Color32(102, 163, 152, 255);      // #66a398
+        Color32 masterOrange = new Color32(217, 204, 104, 255);     // #d9cc68
+        Color32 masterBlue = new Color32(102, 190, 247, 255);       // #66bef7
+        Color32 masterPurple = new Color32(206, 102, 247, 255);     // #ce66f7
+        Color32 masterRed = new Color32(247, 47, 47, 255);          // #f72f2f
+        Color32 masterPink = new Color32(255, 0, 142, 255);         // #ff008e
 
         float distGreen = Mathf.Pow(c.r - masterGreen.r, 2) + Mathf.Pow(c.g - masterGreen.g, 2) + Mathf.Pow(c.b - masterGreen.b, 2);
-        float distYellow = Mathf.Pow(c.r - masterYellow.r, 2) + Mathf.Pow(c.g - masterYellow.g, 2) + Mathf.Pow(c.b - masterYellow.b, 2);
+        float distOrange = Mathf.Pow(c.r - masterOrange.r, 2) + Mathf.Pow(c.g - masterOrange.g, 2) + Mathf.Pow(c.b - masterOrange.b, 2);
+        float distBlue = Mathf.Pow(c.r - masterBlue.r, 2) + Mathf.Pow(c.g - masterBlue.g, 2) + Mathf.Pow(c.b - masterBlue.b, 2);
+        float distPurple = Mathf.Pow(c.r - masterPurple.r, 2) + Mathf.Pow(c.g - masterPurple.g, 2) + Mathf.Pow(c.b - masterPurple.b, 2);
+        float distRed = Mathf.Pow(c.r - masterRed.r, 2) + Mathf.Pow(c.g - masterRed.g, 2) + Mathf.Pow(c.b - masterRed.b, 2);
+        float distPink = Mathf.Pow(c.r - masterPink.r, 2) + Mathf.Pow(c.g - masterPink.g, 2) + Mathf.Pow(c.b - masterPink.b, 2);
+
+        float minDistance = distGreen;
+        Color32 closestColor = masterGreen;
+
+        if (distOrange < minDistance) {
+            minDistance = distOrange;
+            closestColor = masterOrange;
+        }
+        if (distBlue < minDistance) {
+            minDistance = distBlue;
+            closestColor = masterBlue;
+        }
+        if (distPurple < minDistance) {
+            minDistance = distPurple;
+            closestColor = masterPurple;
+        }
+        if (distRed < minDistance) {
+            minDistance = distRed;
+            closestColor = masterRed;
+        }
+        if (distPink < minDistance) {
+            minDistance = distPink;
+            closestColor = masterPink;
+        }
 
         float threshold = 30000f;
 
-        if (distGreen < distYellow && distGreen < threshold) {
-            return masterGreen;
-        } else if (distYellow <= distGreen && distYellow < threshold) {
-            return masterYellow;
+        if (minDistance < threshold) {
+            return closestColor;
         }
 
         return c;

@@ -78,7 +78,15 @@ public class VoronoiBoardGenerator : MonoBehaviour {
             Renderer cellRenderer = cellObj.GetComponent<Renderer>();
 
             if (ColorUtility.TryParseHtmlString("#" + cellData.initialColorHex, out Color parsedColor)) {
-                int assignedColorId = (parsedColor.g > parsedColor.r) ? 1 : 2;
+                int assignedColorId = levelData.allowedPaletteColors.IndexOf("#" + cellData.initialColorHex);
+
+                if (assignedColorId == -1) {
+                    assignedColorId = levelData.allowedPaletteColors.IndexOf(cellData.initialColorHex);
+                }
+
+                if (assignedColorId == -1) {
+                    assignedColorId = 0;
+                }
 
                 cellComponent.SetColorData(assignedColorId, parsedColor);
 
