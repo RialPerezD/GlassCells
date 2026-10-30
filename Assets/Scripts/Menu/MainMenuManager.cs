@@ -97,7 +97,7 @@ public class MainMenuManager : MonoBehaviour {
     }
 
     void LoadLevel(int levelNumber) {
-        SceneManager.LoadScene("Scenes/Levels/Level1"/* + levelNumber*/);
+        SceneManager.LoadScene("Scenes/Levels/Level" + levelNumber);
     }
 
     // --- Options ---
