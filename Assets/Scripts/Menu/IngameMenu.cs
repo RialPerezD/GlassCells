@@ -22,6 +22,11 @@ public class IngameMenu : MonoBehaviour {
     }
 
     public void Resume() {
+        GameManager gm = GameManager.Instance;
+        if (gm != null) {
+            gm.isInMenu = false;
+        }
+
         winPanel.SetActive(false);
         lostPanel.SetActive(false);
         topPanel.SetActive(true);
@@ -35,13 +40,17 @@ public class IngameMenu : MonoBehaviour {
             gm.isInMenu = false;
         }
 
-        ChangeTopText();
-
         boardGenerator.ResetLevel();
+        ChangeTopText();
         Resume();
     }
 
     public void Pause() {
+        GameManager gm = GameManager.Instance;
+        if (gm != null) {
+            gm.isInMenu = true;
+        }
+
         winPanel.SetActive(false);
         lostPanel.SetActive(false);
         topPanel.SetActive(false);
