@@ -8,6 +8,7 @@ public class MainMenuManager : MonoBehaviour {
     public GameObject mainMenuPanel;
     public GameObject levelsPanel;
     public GameObject optionsPanel;
+    public Material backgroundMaterial;
 
     [Header("Levels Grid")]
     public Transform gridContainer;
@@ -80,14 +81,18 @@ public class MainMenuManager : MonoBehaviour {
             TextMeshProUGUI tmp = textObj.GetComponent<TextMeshProUGUI>();
             tmp.text = i.ToString();
             tmp.alignment = TextAlignmentOptions.Center;
-            tmp.fontSize = 24;
-            tmp.color = Color.black;
+            tmp.fontSize = 60;
+            tmp.color = Color.orange;
 
             // Adjust text to fill the button
             RectTransform textRect = textObj.GetComponent<RectTransform>();
             textRect.anchorMin = Vector2.zero;
             textRect.anchorMax = Vector2.one;
             textRect.sizeDelta = Vector2.zero;
+
+            // Change background
+            Image image = btnObj.GetComponent<Image>();
+            image.material = new Material(backgroundMaterial);
 
             // Configure level button functionality
             int levelIndex = i;
