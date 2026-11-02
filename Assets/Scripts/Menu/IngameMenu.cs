@@ -35,10 +35,7 @@ public class IngameMenu : MonoBehaviour {
     }
 
     public void Reset() {
-        GameManager gm = GameManager.Instance;
-        if (gm != null) {
-            gm.isInMenu = false;
-        }
+        GameManager.Instance.isInMenu = false;
 
         boardGenerator.ResetLevel();
         ChangeTopText();
@@ -46,10 +43,7 @@ public class IngameMenu : MonoBehaviour {
     }
 
     public void Pause() {
-        GameManager gm = GameManager.Instance;
-        if (gm != null) {
-            gm.isInMenu = true;
-        }
+        GameManager.Instance.isInMenu = true;
 
         winPanel.SetActive(false);
         lostPanel.SetActive(false);
@@ -59,7 +53,7 @@ public class IngameMenu : MonoBehaviour {
     }
 
     public void Leave() {
-        SceneManager.LoadScene("Scenes/MainMenu");
+        GameManager.Instance.ChangeSceneWithOrigin("Scenes/MainMenu");
     }
 
     public void Win() {

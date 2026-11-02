@@ -20,4 +20,15 @@ public class VoronoiCell : MonoBehaviour {
             meshRenderer.material.SetColor("_BaseColor", visualColor);
         }
     }
+
+    public Color GetVisualColor() {
+        return currentColor;
+    }
+
+    public void SetVisualColorOnly(Color newColor) {
+        currentColor = newColor;
+        if (meshRenderer != null) {
+            meshRenderer.material.SetColor("_BaseColor", newColor);
+        }
+    }
 }

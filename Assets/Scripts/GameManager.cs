@@ -1,4 +1,6 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour {
     public static GameManager Instance;
@@ -13,9 +15,14 @@ public class GameManager : MonoBehaviour {
 
     public bool isInMenu = false;
 
+    private bool isPropagating = false;
+
+    public string previousSceneName;
+
     void Awake() {
         if (Instance == null) {
             Instance = this;
+            DontDestroyOnLoad(gameObject);
         } else {
             Destroy(gameObject);
         }
@@ -37,6 +44,8 @@ public class GameManager : MonoBehaviour {
             ||
             isInMenu
             ||
+            isPropagating
+            ||
             clickedCell.colorId == selectedColorId) return;
 
         if (selectedColorId == -1) {
@@ -44,12 +53,15 @@ public class GameManager : MonoBehaviour {
             return;
         }
 
-        propagationSystem.PropagateColor(clickedCell, selectedColorId, selectedVisualColor);
+        isPropagating = true;
 
-        remainingMoves--;
-        ingameMenu.ChangeTopText();
+        propagationSystem.PropagateColor(clickedCell, selectedColorId, selectedVisualColor, () => {
+            remainingMoves--;
+            ingameMenu.ChangeTopText();
+            CheckWinCondition();
 
-        CheckWinCondition();
+            isPropagating = false;
+        });
     }
 
     private void CheckWinCondition() {
@@ -71,12 +83,35 @@ public class GameManager : MonoBehaviour {
             isInMenu = true;
             remainingMoves = maxMoves;
             ingameMenu.Win();
-            //Debug.Log("¡Nivel Completado con Exito!");
         } else if (remainingMoves <= 0) {
             isInMenu = true;
             remainingMoves = maxMoves;
             ingameMenu.Lose();
-            //Debug.Log("¡Derrota! Te has quedado sin movimientos.");
         }
     }
+
+
+    // -- All this sht is for show the levels in main menu --
+    public void ChangeSceneWithOrigin(string sceneName) {
+        previousSceneName = SceneManager.GetActiveScene().name;
+        SceneManager.sceneLoaded += OnSceneLoaded;
+        SceneManager.LoadScene(sceneName);
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode) {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+
+        StartCoroutine(WaitAndShowMenu());
+    }
+
+    private IEnumerator WaitAndShowMenu() {
+        yield return null;
+
+        MainMenuManager menuManager = Object.FindFirstObjectByType<MainMenuManager>();
+        if (menuManager != null) {
+            menuManager.ShowLevels();
+        }
+    }
+
+    // ------------------------------------------------------
 }
