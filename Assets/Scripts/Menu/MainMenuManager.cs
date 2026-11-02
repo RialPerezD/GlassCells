@@ -16,7 +16,6 @@ public class MainMenuManager : MonoBehaviour {
 
     [Header("Options References")]
     public Toggle musicToggle;
-    public Toggle vibrationToggle;
 
     void Start() {
         // Show main menu on start
@@ -24,16 +23,10 @@ public class MainMenuManager : MonoBehaviour {
 
         // Load saved option values
         bool savedMusic = PlayerPrefs.GetInt("GameMusic", 1) == 1;
-        bool savedVibration = PlayerPrefs.GetInt("GameVibration", 1) == 1;
 
         if (musicToggle != null) {
             musicToggle.isOn = savedMusic;
             musicToggle.onValueChanged.AddListener(SetMusic);
-        }
-
-        if (vibrationToggle != null) {
-            vibrationToggle.isOn = savedVibration;
-            vibrationToggle.onValueChanged.AddListener(SetVibration);
         }
 
         // Generate the 4x4 level grid automatically
@@ -58,8 +51,11 @@ public class MainMenuManager : MonoBehaviour {
     }
 
     // --- Open LinkedIn ---
-    public void OpenLinkedIn() {
+    public void OpenLinkedInAbout() {
         Application.OpenURL("https://www.linkedin.com/in/david-rial-perez-b59b50189/");
+    }
+    public void OpenLinkedInMusician() {
+        Application.OpenURL("https://www.linkedin.com/in/facundo-castenetto-44b2803b9/");
     }
 
     // --- Generate 4x4 Level Grid ---
