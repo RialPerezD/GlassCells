@@ -1,6 +1,6 @@
 {
-    "levelId": 1,
-    "maxMoves": 5,
+    "levelId": 10,
+    "maxMoves": 3,
     "allowedPaletteColors": [
         "#66A398",
         "#D9CC68",

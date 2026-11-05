@@ -26,7 +26,7 @@ public class ColorPaletteUI : MonoBehaviour {
     }
 
     void CreatePaletteButtons() {
-        ColorPropagationSystem propagationSystem = Object.FindFirstObjectByType<ColorPropagationSystem>();
+        ColorPropagationSystem propagationSystem = Object.FindAnyObjectByType<ColorPropagationSystem>();
         if (propagationSystem == null || propagationSystem.cellLookup == null) return;
 
         Dictionary<int, Color> uniqueColors = new Dictionary<int, Color>();
