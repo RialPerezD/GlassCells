@@ -6,7 +6,6 @@ public class VoronoiBoardGenerator : MonoBehaviour {
     public Material stainedGlassMaterial;
     public Material metalicMaterial;
     private ColorPropagationSystem colorPropagationSystem;
-    public GameManager gameManager;
 
     void Start() {
         Camera.main.backgroundColor = new Color(0.15f, 0.15f, 0.15f);
@@ -40,9 +39,9 @@ public class VoronoiBoardGenerator : MonoBehaviour {
         LevelData levelData = JsonUtility.FromJson<LevelData>(jsonAsset.text);
         Vector3 centerOffset = new Vector3(-5.12f, -5.12f, 0f);
 
-        if (gameManager) {
-            gameManager.maxMoves = levelData.maxMoves;
-            gameManager.remainingMoves = levelData.maxMoves;
+        if (GameManager.Instance) {
+            GameManager.Instance.maxMoves = levelData.maxMoves;
+            GameManager.Instance.remainingMoves = levelData.maxMoves;
         }
 
         CreateMetalBorderMesh(levelData.borderPixels, centerOffset);

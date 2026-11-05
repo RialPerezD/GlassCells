@@ -29,9 +29,12 @@ public class GameManager : MonoBehaviour {
     }
 
     void Start() {
-        if (propagationSystem == null) {
-            propagationSystem = Object.FindFirstObjectByType<ColorPropagationSystem>();
-        }
+        FindSceneReferences();
+    }
+
+    private void FindSceneReferences() {
+        propagationSystem = Object.FindAnyObjectByType<ColorPropagationSystem>();
+        ingameMenu = Object.FindAnyObjectByType<IngameMenu>();
     }
 
     public void SelectColor(int colorId, Color visualColor) {
@@ -107,9 +110,13 @@ public class GameManager : MonoBehaviour {
     private IEnumerator WaitAndShowMenu() {
         yield return null;
 
-        MainMenuManager menuManager = Object.FindFirstObjectByType<MainMenuManager>();
-        if (menuManager != null) {
-            menuManager.ShowLevels();
+        if (previousSceneName.Contains("MainMenu")) {
+            FindSceneReferences();
+        } else {
+            MainMenuManager menuManager = Object.FindAnyObjectByType<MainMenuManager>();
+            if (menuManager != null) {
+                menuManager.ShowLevels();
+            }
         }
     }
 
