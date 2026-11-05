@@ -892,7 +892,6 @@ MonoBehaviour:
   currentLevelId: 8
   stainedGlassMaterial: {fileID: 2100000, guid: 01a209670336a1840a4ca1cca038c710, type: 2}
   metalicMaterial: {fileID: 2100000, guid: 2b7f1152579666c438d9709d1f9cb84f, type: 2}
-  gameManager: {fileID: 900623399}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -1808,6 +1807,7 @@ MonoBehaviour:
   selectedVisualColor: {r: 1, g: 1, b: 1, a: 1}
   ingameMenu: {fileID: 984414681}
   isInMenu: 0
+  previousSceneName: 
 --- !u!4 &900623400
 Transform:
   m_ObjectHideFlags: 0
