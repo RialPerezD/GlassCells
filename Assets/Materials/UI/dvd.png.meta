@@ -1,0 +1,1250 @@
+fileFormatVersion: 2
+guid: 426a798bd9255964dac40679951fabae
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5008517538688732822
+    second: dvd_0
+  - first:
+      213: 7342464526739369856
+    second: dvd_1
+  - first:
+      213: -2228615453652593681
+    second: dvd_2
+  - first:
+      213: 8182949758464054515
+    second: dvd_3
+  - first:
+      213: -7542285793544339438
+    second: dvd_4
+  - first:
+      213: 7667955870325378797
+    second: dvd_5
+  - first:
+      213: -6735351775680108174
+    second: dvd_6
+  - first:
+      213: -1911691085557122935
+    second: dvd_7
+  - first:
+      213: 2442972828709898340
+    second: dvd_8
+  - first:
+      213: -2448616663158982464
+    second: dvd_9
+  - first:
+      213: -2758137484412607415
+    second: dvd_10
+  - first:
+      213: 4762894415210407493
+    second: dvd_11
+  - first:
+      213: 8525048607256482407
+    second: dvd_12
+  - first:
+      213: 168528184574929468
+    second: dvd_13
+  - first:
+      213: -2982986677542960761
+    second: dvd_14
+  - first:
+      213: 4283487875603934043
+    second: dvd_15
+  - first:
+      213: 5627443267881388875
+    second: dvd_16
+  - first:
+      213: -2129380708218881412
+    second: dvd_17
+  - first:
+      213: -7027848835269887030
+    second: dvd_18
+  - first:
+      213: 7555570385066085794
+    second: dvd_19
+  - first:
+      213: 7732499202571772798
+    second: dvd_20
+  - first:
+      213: -6994495102291425766
+    second: dvd_21
+  - first:
+      213: 4720122203817992415
+    second: dvd_22
+  - first:
+      213: 7644805432454528534
+    second: dvd_23
+  - first:
+      213: -5855117955064702886
+    second: dvd_24
+  - first:
+      213: 7779427218925965409
+    second: dvd_25
+  - first:
+      213: -767422250042425097
+    second: dvd_26
+  - first:
+      213: -2251900655494662230
+    second: dvd_27
+  - first:
+      213: 6738304513859888649
+    second: dvd_28
+  - first:
+      213: -8735348102190246053
+    second: dvd_29
+  - first:
+      213: -6054219263799989075
+    second: dvd_30
+  - first:
+      213: -9020398214119663343
+    second: dvd_31
+  - first:
+      213: -7503353242099147668
+    second: dvd_32
+  - first:
+      213: 4858096062852403476
+    second: dvd_33
+  - first:
+      213: 2071177679230525342
+    second: dvd_34
+  - first:
+      213: 3735393497615993878
+    second: dvd_35
+  - first:
+      213: 6749634795395900907
+    second: dvd_36
+  - first:
+      213: 8029504724449400187
+    second: dvd_37
+  - first:
+      213: -6188610655326508686
+    second: dvd_38
+  - first:
+      213: -2274927895377411338
+    second: dvd_39
+  - first:
+      213: -2067896062669046424
+    second: dvd_40
+  - first:
+      213: -1446792206165848879
+    second: dvd_41
+  - first:
+      213: -4844264950210945461
+    second: dvd_42
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dvd_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 579
+        height: 662
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69e0bd84a24d18540800000000000000
+      internalID: 5008517538688732822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_1
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 0
+        width: 739
+        height: 485
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08fe434c59ca5e560800000000000000
+      internalID: 7342464526739369856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_2
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 478
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe357187d0e5211e0800000000000000
+      internalID: -2228615453652593681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_3
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 475
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f45e10437daf8170800000000000000
+      internalID: 8182949758464054515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_4
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 522
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2108051180b645790800000000000000
+      internalID: -7542285793544339438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_5
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 482
+        width: 152
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dee8d1ccc3d0a6a60800000000000000
+      internalID: 7667955870325378797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_6
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 547
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2796a45de393782a0800000000000000
+      internalID: -6735351775680108174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_7
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 471
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9883615161f4875e0800000000000000
+      internalID: -1911691085557122935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_8
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 444
+        width: 332
+        height: 207
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4684f2328de27e120800000000000000
+      internalID: 2442972828709898340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_9
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 0
+        width: 520
+        height: 487
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c87e414e14c40ed0800000000000000
+      internalID: -2448616663158982464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_10
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 484
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 944a5e7329029b9d0800000000000000
+      internalID: -2758137484412607415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_11
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 484
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 546ee495c33391240800000000000000
+      internalID: 4762894415210407493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_12
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 486
+        width: 280
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76216786a8e0f4670800000000000000
+      internalID: 8525048607256482407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_13
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 0
+        width: 238
+        height: 662
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3aea30bd7bb65200800000000000000
+      internalID: 168528184574929468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_14
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 408
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 781445bdb6d4a96d0800000000000000
+      internalID: -2982986677542960761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_15
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 372
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5ba0192781027b30800000000000000
+      internalID: 4283487875603934043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_16
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 277
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4bcbbf26d1b81e40800000000000000
+      internalID: 5627443267881388875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_17
+      rect:
+        serializedVersion: 2
+        x: 1410
+        y: 206
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7a3b0f178be272e0800000000000000
+      internalID: -2129380708218881412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_18
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 155
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acb789e28b0187e90800000000000000
+      internalID: -7027848835269887030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_19
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 147
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ad435deb37cad860800000000000000
+      internalID: 7555570385066085794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_20
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 142
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7328436e0b5f4b60800000000000000
+      internalID: 7732499202571772798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_21
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 142
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a16c5bc43cf8eee90800000000000000
+      internalID: -6994495102291425766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_22
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 142
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd06107d22e318140800000000000000
+      internalID: 4720122203817992415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_23
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 129
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61ebd62790ec71a60800000000000000
+      internalID: 7644805432454528534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_24
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 129
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a585b5add317ebea0800000000000000
+      internalID: -5855117955064702886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_25
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 129
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1605614a6d316fb60800000000000000
+      internalID: 7779427218925965409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_26
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 131
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f08d7197819955f0800000000000000
+      internalID: -767422250042425097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_27
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 129
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa775cfe844afb0e0800000000000000
+      internalID: -2251900655494662230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_28
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 129
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 906a7091144438d50800000000000000
+      internalID: 6738304513859888649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_29
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 129
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b575193de2fc5c680800000000000000
+      internalID: -8735348102190246053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_30
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 129
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dacefdcf7a71bfba0800000000000000
+      internalID: -6054219263799989075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_31
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 116
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11954dacd9b11d280800000000000000
+      internalID: -9020398214119663343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_32
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 116
+        width: 14
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6c97641bfbbed790800000000000000
+      internalID: -7503353242099147668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_33
+      rect:
+        serializedVersion: 2
+        x: 1102
+        y: 123
+        width: 17
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4119a0f31ac6b6340800000000000000
+      internalID: 4858096062852403476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_34
+      rect:
+        serializedVersion: 2
+        x: 1441
+        y: 116
+        width: 17
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9fd04d202d4ebc10800000000000000
+      internalID: 2071177679230525342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_35
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 109
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61c84b95898c6d330800000000000000
+      internalID: 3735393497615993878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_36
+      rect:
+        serializedVersion: 2
+        x: 929
+        y: 110
+        width: 17
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be56037d5158bad50800000000000000
+      internalID: 6749634795395900907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_37
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 105
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b75902731088e6f60800000000000000
+      internalID: 8029504724449400187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_38
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 81
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 279e01cc563ad1aa0800000000000000
+      internalID: -6188610655326508686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_39
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 85
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f2076ad125dd60e0800000000000000
+      internalID: -2274927895377411338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_40
+      rect:
+        serializedVersion: 2
+        x: 1227
+        y: 81
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86dbe28bc7b5d43e0800000000000000
+      internalID: -2067896062669046424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_41
+      rect:
+        serializedVersion: 2
+        x: 1449
+        y: 81
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dc4ea76726fbebe0800000000000000
+      internalID: -1446792206165848879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dvd_42
+      rect:
+        serializedVersion: 2
+        x: 1515
+        y: 81
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4e1dcc91b6b5ccb0800000000000000
+      internalID: -4844264950210945461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      dvd_0: 5008517538688732822
+      dvd_1: 7342464526739369856
+      dvd_10: -2758137484412607415
+      dvd_11: 4762894415210407493
+      dvd_12: 8525048607256482407
+      dvd_13: 168528184574929468
+      dvd_14: -2982986677542960761
+      dvd_15: 4283487875603934043
+      dvd_16: 5627443267881388875
+      dvd_17: -2129380708218881412
+      dvd_18: -7027848835269887030
+      dvd_19: 7555570385066085794
+      dvd_2: -2228615453652593681
+      dvd_20: 7732499202571772798
+      dvd_21: -6994495102291425766
+      dvd_22: 4720122203817992415
+      dvd_23: 7644805432454528534
+      dvd_24: -5855117955064702886
+      dvd_25: 7779427218925965409
+      dvd_26: -767422250042425097
+      dvd_27: -2251900655494662230
+      dvd_28: 6738304513859888649
+      dvd_29: -8735348102190246053
+      dvd_3: 8182949758464054515
+      dvd_30: -6054219263799989075
+      dvd_31: -9020398214119663343
+      dvd_32: -7503353242099147668
+      dvd_33: 4858096062852403476
+      dvd_34: 2071177679230525342
+      dvd_35: 3735393497615993878
+      dvd_36: 6749634795395900907
+      dvd_37: 8029504724449400187
+      dvd_38: -6188610655326508686
+      dvd_39: -2274927895377411338
+      dvd_4: -7542285793544339438
+      dvd_40: -2067896062669046424
+      dvd_41: -1446792206165848879
+      dvd_42: -4844264950210945461
+      dvd_5: 7667955870325378797
+      dvd_6: -6735351775680108174
+      dvd_7: -1911691085557122935
+      dvd_8: 2442972828709898340
+      dvd_9: -2448616663158982464
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -8,6 +8,7 @@ public class MainMenuManager : MonoBehaviour {
     public GameObject mainMenuPanel;
     public GameObject levelsPanel;
     public GameObject optionsPanel;
+    public GameObject creditsPanel;
     public Material backgroundMaterial;
 
     [Header("Levels Grid")]
@@ -38,16 +39,28 @@ public class MainMenuManager : MonoBehaviour {
         mainMenuPanel.SetActive(true);
         levelsPanel.SetActive(false);
         optionsPanel.SetActive(false);
+        creditsPanel.SetActive(false);
     }
 
     public void ShowLevels() {
         mainMenuPanel.SetActive(false);
         levelsPanel.SetActive(true);
+        optionsPanel.SetActive(false);
+        creditsPanel.SetActive(false);
     }
 
     public void ShowOptions() {
         mainMenuPanel.SetActive(false);
+        levelsPanel.SetActive(false);
         optionsPanel.SetActive(true);
+        creditsPanel.SetActive(false);
+    }
+
+    public void ShowCredits() {
+        mainMenuPanel.SetActive(false);
+        levelsPanel.SetActive(false);
+        optionsPanel.SetActive(false);
+        creditsPanel.SetActive(true);
     }
 
     // --- Open LinkedIn ---
