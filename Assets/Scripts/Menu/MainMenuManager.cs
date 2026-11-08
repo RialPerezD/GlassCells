@@ -127,15 +127,6 @@ public class MainMenuManager : MonoBehaviour {
         AudioListener.volume = isActive ? 1f : 0f;
     }
 
-    public void SetVibration(bool isActive) {
-        int value = isActive ? 1 : 0;
-        PlayerPrefs.SetInt("GameVibration", value);
-
-        if (isActive) {
-            Handheld.Vibrate(); // Quick vibration test upon activation
-        }
-    }
-
     public void QuitGame() {
         Application.Quit();
         Debug.Log("Quitting game...");
